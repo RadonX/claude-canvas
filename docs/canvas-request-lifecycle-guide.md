@@ -28,10 +28,10 @@ Raw NDJSON → Canvas Parser → Message Transform → UI Updates
 ```
 
 **Canvas Message Types:**
-- `canvas_interface` - Generated interface code
-- `canvas_tool_result` - File operations during generation
-- `canvas_complete` - Generation finished
-- `canvas_error` - Error handling with retry options
+- `interface_generated` - A chunk of the generated interface code.
+- `tool_permission_request` - A request for permission to use a tool.
+- `generation_complete` - A notification that the generation has finished.
+- `error` - An error message with details for recovery.
 
 ### 4. Interface Generation
 - **Real-time Preview**: Live updates as code streams

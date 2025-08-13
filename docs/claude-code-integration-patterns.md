@@ -377,7 +377,7 @@ export class CanvasStreamingPattern {
         const validatedHtml = await this.validateCanvasInterface(htmlContent);
         
         return {
-          type: 'interface_chunk',
+          type: 'interface_generated',
           sessionId: context.sessionId,
           htmlContent: validatedHtml,
           metadata: this.extractMetadata(response.data),
@@ -387,7 +387,7 @@ export class CanvasStreamingPattern {
       case 'tool_use':
         // Pattern: Handle tool permission requests
         return {
-          type: 'tool_permission_required',
+          type: 'tool_permission_request',
           sessionId: context.sessionId,
           permissionRequest: this.formatPermissionRequest(response.data),
           timestamp: new Date()
@@ -395,7 +395,7 @@ export class CanvasStreamingPattern {
         
       case 'error':
         return {
-          type: 'stream_error',
+          type: 'error',
           sessionId: context.sessionId,
           error: response.error,
           timestamp: new Date()
@@ -405,7 +405,7 @@ export class CanvasStreamingPattern {
         // Pattern: Extract session ID for continuity
         const sessionId = this.extractSessionId(response.data);
         return {
-          type: 'stream_complete',
+          type: 'generation_complete',
           sessionId: sessionId || context.sessionId,
           timestamp: new Date()
         };

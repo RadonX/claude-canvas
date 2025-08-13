@@ -118,7 +118,7 @@ export class ClaudeCanvasIntegrator {
       }
     } catch (error) {
       yield { 
-        type: 'system_error', 
+        type: 'error', 
         error: `Claude execution failed: ${error.message}`,
         timestamp: new Date()
       };
@@ -228,7 +228,7 @@ interface CanvasContext {
 }
 
 interface CanvasResponse {
-  type: 'interface_generated' | 'tool_permission_request' | 'error' | 'generation_complete' | 'generation_aborted' | 'system_error';
+  type: 'interface_generated' | 'tool_permission_request' | 'error' | 'generation_complete' | 'generation_aborted';
   htmlContent?: string;
   metadata?: CanvasMetadata;
   error?: string;
